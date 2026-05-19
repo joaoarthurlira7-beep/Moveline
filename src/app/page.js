@@ -1,35 +1,38 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import ProductReviews from '../components/ProductReviews';
-import LiveChatWidget from '../components/LiveChatWidget';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import HomeSections from '../components/HomeSections';
+import IntroSections from '../components/IntroSections';
+import OutroSections from '../components/OutroSections';
+import ClientAnimations from '../components/ClientAnimations';
 import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
+
 export default async function Home() {
-  const products = await prisma.product.findMany({
-    orderBy: { createdAt: 'desc' },
-    take: 4,
+  const allProducts = await prisma.product.findMany({
+    orderBy: { id: 'asc' },
   });
+
+  const nightCallsProducts = allProducts.slice(0, 4);
+  const butterflyProducts = allProducts.slice(4, 8);
 
   return (
     <>
       <Header />
+      <ClientAnimations />
 
       {/* Hero Section */}
       <section className="hero">
         <div className="hero-content">
-          <div className="hero-subtitle anim-el">
+          <div className="hero-subtitle anim-el" data-hero="true" data-delay="0">
             <i className="fa-solid fa-crown"></i> LOJA PREMIUM
           </div>
-          <h1 className="anim-el">Redefina Seu Movimento.<br/><em>Transforme</em> Seu Estilo.</h1>
-          <p className="hero-desc anim-el">
+          <h1 className="anim-el" data-hero="true" data-delay="120">Redefina Seu Movimento.<br/><em>Transforme</em> Seu Estilo.</h1>
+          <p className="hero-desc anim-el" data-hero="true" data-delay="240">
             Descubra a experiência premium da Ovelin, onde o design encontra a performance. Roupas exclusivas projetadas para potencializar seu movimento.
           </p>
-          <div className="hero-buttons anim-el">
+          <div className="hero-buttons anim-el" data-hero="true" data-delay="360">
             <Link href="#produtos" className="btn-primary">Ver Produtos</Link>
             <Link href="/login" className="btn-outline">Entrar na Conta</Link>
           </div>
@@ -42,7 +45,10 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Product Section Fetched From Database */}
+      {/* Intro Sections (Stats, Differentials, About, Methodology) */}
+      <IntroSections />
+
+      {/* Product Section 1: DROP NIGHT CALLS */}
       <section className="product-section" id="produtos">
         <div className="section-header">
           <h2>DROP NIGHT CALLS</h2>
@@ -50,11 +56,13 @@ export default async function Home() {
         </div>
         
         <div className="product-grid">
-          {products.map((product) => (
+          {nightCallsProducts.map((product) => (
             <div className="product-card" key={product.id}>
               <div className="product-image-container">
                 <img src={product.imageUrl} alt={product.name} />
-                <button className="add-to-cart-btn"><i className="fa-solid fa-cart-plus"></i></button>
+                <Link href="/checkout" className="add-to-cart-btn flex items-center justify-center">
+                  <i className="fa-solid fa-cart-plus"></i>
+                </Link>
               </div>
               {product.badge && <div className="product-badge">{product.badge}</div>}
               <div className="product-rating">
@@ -66,20 +74,50 @@ export default async function Home() {
             </div>
           ))}
         </div>
+      </section>
 
-        {/* Avaliações embutidas */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 mb-24">
-          <ProductReviews productId={products[0]?.id || "123"} />
+      {/* Product Section 2: COLEÇÃO BUTTERFLY */}
+      <section className="product-section" style={{ paddingTop: '20px' }}>
+        <div className="section-header">
+          <h2>COLEÇÃO BUTTERFLY</h2>
+          <a href="#" className="see-all">Ver todos</a>
+          <div className="section-nav-btns">
+            <button className="nav-btn"><i className="fa-solid fa-chevron-left"></i></button>
+            <button className="nav-btn"><i className="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+        
+        <div className="product-grid">
+          {butterflyProducts.map((product) => (
+            <div className="product-card" key={product.id}>
+              <div className="product-image-container">
+                <img src={product.imageUrl} alt={product.name} />
+                <Link href="/checkout" className="add-to-cart-btn flex items-center justify-center">
+                  <i className="fa-solid fa-cart-plus"></i>
+                </Link>
+              </div>
+              {product.badge && <div className="product-badge">{product.badge}</div>}
+              <div className="product-rating">
+                <i className="fa-solid fa-star"></i><i className="fa-solid fa-star"></i><i className="fa-solid fa-star"></i><i className="fa-solid fa-star"></i><i className="fa-solid fa-star"></i>
+              </div>
+              <div className="product-category">IT'S LIT</div>
+              <h3 className="product-name">{product.name}</h3>
+              <div className="product-price">R$ {parseFloat(product.price).toFixed(2).replace('.', ',')} <span>no Pix</span></div>
+            </div>
+          ))}
+        </div>
+        <div className="carousel-dots">
+          <span className="dot active"></span>
+          <span className="dot"></span>
         </div>
       </section>
 
-      {/* Resto das Seções (Estatísticas, Diferenciais, etc) */}
-      <HomeSections />
-
-      {/* Widget Flutuante Integrado */}
-      <LiveChatWidget />
+      {/* Outro Sections (Team, FAQ) */}
+      <OutroSections />
 
       <Footer />
     </>
   );
 }
+
+

@@ -36,7 +36,7 @@ export default function Footer() {
               <li><Link href="/">Início</Link></li>
               <li><Link href="/#sobre">Sobre Nós</Link></li>
               <li><Link href="/#beneficios">Benefícios</Link></li>
-              <li><Link href="#">Planos</Link></li>
+              <li><Link href="/profile?tab=settings">Configurações</Link></li>
             </ul>
           </div>
 
