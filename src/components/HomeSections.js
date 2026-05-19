@@ -84,6 +84,49 @@ export default function HomeSections() {
         </div>
       </section>
 
+      {/* Methodology Section */}
+      <section className="methodology-section">
+        <div className="method-content">
+          <div className="method-subtitle">O PROCESSO OVELIN</div>
+          <h2 className="method-title">Qualidade<br />Premium</h2>
+          <p className="method-text">
+            Nossas peças são desenvolvidas através de um processo rigoroso e focado em alta performance. Desde a engenharia dos fios até o teste final, cada etapa é pensada para garantir o máximo de conforto, suporte e durabilidade para os seus treinos mais intensos.
+          </p>
+          <a href="#" className="btn-method">VER COLEÇÃO COMPLETA</a>
+        </div>
+
+        <div className="method-steps">
+          <div className="step-card">
+            <div className="step-number">01</div>
+            <div className="step-info">
+              <h3 className="step-title">Design & Engenharia</h3>
+              <p className="step-desc">Modelagens criadas a partir de estudos biomecânicos para garantir total liberdade de movimento.</p>
+            </div>
+          </div>
+          <div className="step-card">
+            <div className="step-number">02</div>
+            <div className="step-info">
+              <h3 className="step-title">Seleção de Tecidos</h3>
+              <p className="step-desc">Fios tecnológicos escolhidos rigorosamente pela sua respirabilidade e conforto térmico.</p>
+            </div>
+          </div>
+          <div className="step-card">
+            <div className="step-number">03</div>
+            <div className="step-info">
+              <h3 className="step-title">Testes de Performance</h3>
+              <p className="step-desc">Cada protótipo é validado por atletas reais em condições de alta intensidade.</p>
+            </div>
+          </div>
+          <div className="step-card">
+            <div className="step-number">04</div>
+            <div className="step-info">
+              <h3 className="step-title">Produção Sustentável</h3>
+              <p className="step-desc">Processo ético e rigoroso, garantindo acabamento impecável e longa vida útil da peça.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Team Section */}
       <section className="team-section" id="especialistas">
         <div className="team-subtitle">POR TRÁS DA MARCA</div>
